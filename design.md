@@ -307,3 +307,24 @@ What makes Notion's visual language distinctive is its border philosophy. Rather
 6. The warm white (#f6f5f4) section background is essential for visual rhythm
 7. Pill badges (9999px) for status/tags, 4px radius for buttons and inputs
 8. Notion Blue (#0075de) is the only saturated color in core UI -- use it sparingly for CTAs and links
+
+## 10. Dark Mode Guidelines
+
+Notion's dark mode maintains the same philosophy as the light mode but inverts the palette using extremely dark warm-grays rather than pure blacks.
+
+### Dark Palette
+- **Background**: `#191919` (Main page background)
+- **Surface/Cards**: `#202020` (Elevated cards and inputs)
+- **Alt Background**: `#252525` (For alternating sections)
+- **Primary Text**: `rgba(255, 255, 255, 0.9)` (Near-white)
+- **Secondary Text**: `rgba(255, 255, 255, 0.5)`
+- **Muted Text**: `rgba(255, 255, 255, 0.3)`
+- **Borders**: `rgba(255, 255, 255, 0.1)` (Whisper borders for dark mode)
+- **Primary Blue**: `#2eaadc` (Lighter blue for better contrast on dark backgrounds)
+- **Badge Background**: `rgba(46, 170, 220, 0.2)`
+- **Badge Text**: `#2eaadc`
+
+### Implementation Rules
+1. Instead of harsh `#000000`, the base is `#191919`.
+2. Shadows in dark mode should be nearly imperceptible or removed entirely, relying instead on surface color lightness (`#191919` -> `#202020`) to show elevation.
+3. Keep the exact same typographic scale and letter-spacing logic.

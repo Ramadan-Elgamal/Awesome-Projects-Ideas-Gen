@@ -43,19 +43,19 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-56px)] flex items-center justify-center bg-notion-warm-white">
-      <div className="w-full max-w-[420px] p-8 bg-notion-white rounded-xl border border-black/10 shadow-[var(--shadow-notion-card)]">
+    <div className="min-h-[calc(100vh-56px)] flex items-center justify-center bg-notion-warm-white dark:bg-[#191919]">
+      <div className="w-full max-w-[420px] p-8 bg-notion-white dark:bg-[#202020] rounded-xl border border-black/10 dark:border-white/10 shadow-[var(--shadow-notion-card)]">
         <div className="text-center mb-8">
-          <h1 className="text-[26px] font-bold text-notion-black mb-2 tracking-[-0.625px]">
+          <h1 className="text-[26px] font-bold text-notion-black dark:text-white/90 mb-2 tracking-[-0.625px]">
             {isLogin ? "Sign in to Ignite" : "Create an Account"}
           </h1>
-          <p className="text-[16px] text-notion-gray-500 font-normal">
+          <p className="text-[16px] text-notion-gray-500 dark:text-white/60 font-normal">
             Save your blueprints to the cloud.
           </p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-500/20 rounded-[4px] text-red-600 text-[14px] font-medium">
+          <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-500/20 dark:border-red-500/30 rounded-[4px] text-red-600 dark:text-red-400 text-[14px] font-medium">
             {error}
           </div>
         )}
@@ -63,7 +63,7 @@ export default function AuthPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {!isLogin && (
             <div>
-              <label className="block text-[14px] font-semibold text-notion-gray-500 mb-2">
+              <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">
                 Name
               </label>
               <input
@@ -71,14 +71,14 @@ export default function AuthPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-white border border-black/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300"
+                className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
                 placeholder="Developer Name"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-[14px] font-semibold text-notion-gray-500 mb-2">
+            <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">
               Email Address
             </label>
             <input
@@ -86,13 +86,13 @@ export default function AuthPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white border border-black/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300"
+              className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
               placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="block text-[14px] font-semibold text-notion-gray-500 mb-2">
+            <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">
               Password
             </label>
             <input
@@ -100,7 +100,7 @@ export default function AuthPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-white border border-black/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300"
+              className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
               placeholder="••••••••"
             />
           </div>
@@ -114,7 +114,7 @@ export default function AuthPage() {
           </button>
         </form>
 
-        <div className="mt-8 text-center text-[14px] text-notion-gray-500 font-medium">
+        <div className="mt-8 text-center text-[14px] text-notion-gray-500 dark:text-white/60 font-medium">
           {isLogin ? "Don't have an account? " : "Already have an account? "}
           <button
             onClick={() => setIsLogin(!isLogin)}

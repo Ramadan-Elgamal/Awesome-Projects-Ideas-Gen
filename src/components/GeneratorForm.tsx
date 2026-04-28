@@ -38,11 +38,11 @@ export function GeneratorForm() {
       <form 
         id="generator-form"
         onSubmit={handleSubmit} 
-        className="bg-notion-white border border-black/10 rounded-xl p-6 md:p-8 space-y-6 shadow-[var(--shadow-notion-card)]"
+        className="bg-notion-white dark:bg-[#202020] border border-black/10 dark:border-white/10 rounded-xl p-6 md:p-8 space-y-6 shadow-[var(--shadow-notion-card)]"
       >
         <div className="space-y-4">
           <div>
-            <label htmlFor="stack" className="block text-[15px] font-semibold text-notion-black mb-1.5">
+            <label htmlFor="stack" className="block text-[15px] font-semibold text-notion-black dark:text-white/90 mb-1.5">
               Tech Stack
             </label>
             <input
@@ -50,19 +50,19 @@ export function GeneratorForm() {
               id="stack"
               name="stack"
               placeholder="e.g., React, Python, Web3..."
-              className="w-full bg-notion-white border border-[#dddddd] rounded-[4px] px-3 py-2 text-notion-black placeholder-notion-gray-300 focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
+              className="w-full bg-notion-white dark:bg-[#191919] border border-[#dddddd] dark:border-white/20 rounded-[4px] px-3 py-2 text-notion-black dark:text-white/90 placeholder-notion-gray-300 dark:placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="skill" className="block text-[15px] font-semibold text-notion-black mb-1.5">
+            <label htmlFor="skill" className="block text-[15px] font-semibold text-notion-black dark:text-white/90 mb-1.5">
               Skill Level
             </label>
             <select
               id="skill"
               name="skill"
               defaultValue="Intermediate"
-              className="w-full bg-notion-white border border-[#dddddd] rounded-[4px] px-3 py-2 text-notion-black focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
+              className="w-full bg-notion-white dark:bg-[#191919] border border-[#dddddd] dark:border-white/20 rounded-[4px] px-3 py-2 text-notion-black dark:text-white/90 focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -71,7 +71,7 @@ export function GeneratorForm() {
           </div>
 
           <div>
-            <label htmlFor="focus" className="block text-[15px] font-semibold text-notion-black mb-1.5">
+            <label htmlFor="focus" className="block text-[15px] font-semibold text-notion-black dark:text-white/90 mb-1.5">
               Focus / Interests
             </label>
             <input
@@ -79,7 +79,7 @@ export function GeneratorForm() {
               id="focus"
               name="focus"
               placeholder="What are you trying to learn?"
-              className="w-full bg-notion-white border border-[#dddddd] rounded-[4px] px-3 py-2 text-notion-black placeholder-notion-gray-300 focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
+              className="w-full bg-notion-white dark:bg-[#191919] border border-[#dddddd] dark:border-white/20 rounded-[4px] px-3 py-2 text-notion-black dark:text-white/90 placeholder-notion-gray-300 dark:placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
             />
           </div>
         </div>
@@ -101,8 +101,8 @@ export function GeneratorForm() {
       </form>
 
       {error && (
-        <div className="mt-4 p-4 border border-red-500/20 bg-red-50 rounded-[4px]">
-          <p className="text-sm text-red-600 font-medium">{error}</p>
+        <div className="mt-4 p-4 border border-red-500/20 bg-red-50 dark:bg-red-900/20 rounded-[4px]">
+          <p className="text-sm text-red-600 dark:text-red-400 font-medium">{error}</p>
         </div>
       )}
 
