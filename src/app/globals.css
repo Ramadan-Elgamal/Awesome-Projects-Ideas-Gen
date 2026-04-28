@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
+@theme {
+  --color-notion-black: rgba(0, 0, 0, 0.95);
+  --color-notion-white: #ffffff;
+  --color-notion-blue: #0075de;
+  --color-notion-blue-hover: #005bab;
+  --color-notion-navy: #213183;
+  --color-notion-warm-white: #f6f5f4;
+  --color-notion-warm-dark: #31302e;
+  --color-notion-gray-500: #615d59;
+  --color-notion-gray-300: #a39e98;
+  
+  --color-notion-badge-bg: #f2f9ff;
+  --color-notion-badge-text: #097fe8;
+  
+  --shadow-notion-card: 0px 4px 18px rgba(0, 0, 0, 0.04), 0px 2.025px 7.84688px rgba(0, 0, 0, 0.027), 0px 0.8px 2.925px rgba(0, 0, 0, 0.02), 0px 0.175px 1.04062px rgba(0, 0, 0, 0.01);
+  --shadow-notion-deep: 0px 1px 3px rgba(0,0,0,0.01), 0px 3px 7px rgba(0,0,0,0.02), 0px 7px 15px rgba(0,0,0,0.02), 0px 14px 28px rgba(0,0,0,0.04), 0px 23px 52px rgba(0,0,0,0.05);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-notion-white);
+  --foreground: var(--color-notion-black);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(0, 117, 222, 0.2);
 }

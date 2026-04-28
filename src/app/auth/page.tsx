@@ -43,27 +43,27 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0D0D12] text-[#EDEDED] font-inter">
-      <div className="w-full max-w-md p-8 bg-[#1A1A24] rounded-[4px] border border-white/10 shadow-xl">
+    <div className="min-h-[calc(100vh-56px)] flex items-center justify-center bg-notion-warm-white">
+      <div className="w-full max-w-[420px] p-8 bg-notion-white rounded-xl border border-black/10 shadow-[var(--shadow-notion-card)]">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold mb-2">
+          <h1 className="text-[26px] font-bold text-notion-black mb-2 tracking-[-0.625px]">
             {isLogin ? "Sign in to Ignite" : "Create an Account"}
           </h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-[16px] text-notion-gray-500 font-normal">
             Save your blueprints to the cloud.
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-500/10 border border-red-500/50 rounded text-red-500 text-sm">
+          <div className="mb-6 p-4 bg-red-50 border border-red-500/20 rounded-[4px] text-red-600 text-[14px] font-medium">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {!isLogin && (
             <div>
-              <label className="block text-sm mb-1.5 text-[#A1A1AA]">
+              <label className="block text-[14px] font-semibold text-notion-gray-500 mb-2">
                 Name
               </label>
               <input
@@ -71,14 +71,14 @@ export default function AuthPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#0D0D12] border border-white/10 rounded-[4px] px-4 py-2.5 text-[#EDEDED] focus:outline-none focus:border-[#00F0FF] transition-colors"
+                className="w-full bg-white border border-black/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300"
                 placeholder="Developer Name"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-sm mb-1.5 text-[#A1A1AA]">
+            <label className="block text-[14px] font-semibold text-notion-gray-500 mb-2">
               Email Address
             </label>
             <input
@@ -86,13 +86,13 @@ export default function AuthPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-[#0D0D12] border border-white/10 rounded-[4px] px-4 py-2.5 text-[#EDEDED] focus:outline-none focus:border-[#00F0FF] transition-colors"
+              className="w-full bg-white border border-black/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300"
               placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="block text-sm mb-1.5 text-[#A1A1AA]">
+            <label className="block text-[14px] font-semibold text-notion-gray-500 mb-2">
               Password
             </label>
             <input
@@ -100,7 +100,7 @@ export default function AuthPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#0D0D12] border border-white/10 rounded-[4px] px-4 py-2.5 text-[#EDEDED] focus:outline-none focus:border-[#00F0FF] transition-colors"
+              className="w-full bg-white border border-black/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300"
               placeholder="••••••••"
             />
           </div>
@@ -108,17 +108,17 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#00F0FF] hover:bg-[#00D0DD] text-[#0D0D12] font-semibold py-2.5 px-4 rounded-[4px] transition-colors mt-6 disabled:opacity-50"
+            className="w-full bg-notion-blue hover:bg-notion-blue-hover text-white font-semibold py-2 px-4 rounded-[4px] transition-all active:scale-95 shadow-sm mt-8 disabled:opacity-70 disabled:active:scale-100 text-[15px]"
           >
             {loading ? "Processing..." : isLogin ? "Sign In" : "Sign Up"}
           </button>
         </form>
 
-        <div className="mt-6 text-center text-sm text-[#A1A1AA]">
+        <div className="mt-8 text-center text-[14px] text-notion-gray-500 font-medium">
           {isLogin ? "Don't have an account? " : "Already have an account? "}
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="text-[#00F0FF] hover:underline"
+            className="text-notion-blue hover:underline"
           >
             {isLogin ? "Sign up" : "Sign in"}
           </button>

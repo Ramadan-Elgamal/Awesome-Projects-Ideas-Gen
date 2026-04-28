@@ -34,15 +34,15 @@ export function GeneratorForm() {
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto mt-12">
+    <div className="w-full max-w-2xl mx-auto mt-8">
       <form 
         id="generator-form"
         onSubmit={handleSubmit} 
-        className="bg-[#1A1A24] border border-white/10 rounded-[4px] p-6 space-y-6"
+        className="bg-notion-white border border-black/10 rounded-xl p-6 md:p-8 space-y-6 shadow-[var(--shadow-notion-card)]"
       >
         <div className="space-y-4">
           <div>
-            <label htmlFor="stack" className="block text-sm font-medium text-[#EDEDED] mb-1">
+            <label htmlFor="stack" className="block text-[15px] font-semibold text-notion-black mb-1.5">
               Tech Stack
             </label>
             <input
@@ -50,19 +50,19 @@ export function GeneratorForm() {
               id="stack"
               name="stack"
               placeholder="e.g., React, Python, Web3..."
-              className="w-full bg-[#0D0D12] border border-white/10 rounded-[4px] px-4 py-2.5 text-[#EDEDED] placeholder-[#8A8A93] focus:outline-none focus:border-[#00F0FF] transition-colors"
+              className="w-full bg-notion-white border border-[#dddddd] rounded-[4px] px-3 py-2 text-notion-black placeholder-notion-gray-300 focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="skill" className="block text-sm font-medium text-[#EDEDED] mb-1">
+            <label htmlFor="skill" className="block text-[15px] font-semibold text-notion-black mb-1.5">
               Skill Level
             </label>
             <select
               id="skill"
               name="skill"
               defaultValue="Intermediate"
-              className="w-full bg-[#0D0D12] border border-white/10 rounded-[4px] px-4 py-2.5 text-[#EDEDED] focus:outline-none focus:border-[#00F0FF] transition-colors appearance-none"
+              className="w-full bg-notion-white border border-[#dddddd] rounded-[4px] px-3 py-2 text-notion-black focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -71,7 +71,7 @@ export function GeneratorForm() {
           </div>
 
           <div>
-            <label htmlFor="focus" className="block text-sm font-medium text-[#EDEDED] mb-1">
+            <label htmlFor="focus" className="block text-[15px] font-semibold text-notion-black mb-1.5">
               Focus / Interests
             </label>
             <input
@@ -79,7 +79,7 @@ export function GeneratorForm() {
               id="focus"
               name="focus"
               placeholder="What are you trying to learn?"
-              className="w-full bg-[#0D0D12] border border-white/10 rounded-[4px] px-4 py-2.5 text-[#EDEDED] placeholder-[#8A8A93] focus:outline-none focus:border-[#00F0FF] transition-colors"
+              className="w-full bg-notion-white border border-[#dddddd] rounded-[4px] px-3 py-2 text-notion-black placeholder-notion-gray-300 focus:outline-none focus:ring-2 focus:ring-notion-badge-text focus:border-transparent transition-all shadow-sm"
             />
           </div>
         </div>
@@ -87,22 +87,22 @@ export function GeneratorForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-[#00F0FF] text-[#0D0D12] font-semibold py-3 px-4 rounded-[4px] hover:bg-[#00F0FF]/90 transition-all disabled:opacity-70 flex justify-center items-center"
+          className="w-full bg-notion-blue text-white font-semibold text-[15px] py-2.5 px-4 rounded-[4px] hover:bg-notion-blue-hover active:scale-[0.98] transition-all disabled:opacity-70 disabled:active:scale-100 flex justify-center items-center shadow-sm"
         >
           {isLoading ? (
             <span className="flex items-center gap-2">
-              <span className="w-4 h-4 border-2 border-[#0D0D12] border-t-transparent rounded-full animate-spin"></span>
-              Igniting...
+              <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+              Generating...
             </span>
           ) : (
-            "Generate"
+            "Generate Idea"
           )}
         </button>
       </form>
 
       {error && (
-        <div className="mt-4 p-4 border border-red-500/20 bg-red-500/10 rounded-[4px]">
-          <p className="text-sm text-red-400">{error}</p>
+        <div className="mt-4 p-4 border border-red-500/20 bg-red-50 rounded-[4px]">
+          <p className="text-sm text-red-600 font-medium">{error}</p>
         </div>
       )}
 

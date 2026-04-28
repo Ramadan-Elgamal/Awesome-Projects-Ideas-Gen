@@ -13,7 +13,7 @@ export async function generateIdea(formData: FormData) {
     }
 
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" }); // or gemini-1.5-flash
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `
       You are a pragmatic developer mentor. Your goal is to generate a specific, actionable, and non-generic project idea for a developer.

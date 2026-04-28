@@ -46,10 +46,10 @@ export default function LibraryPage() {
 
   if (isPending || isLoading) {
     return (
-      <main className="flex-1 p-8">
+      <main className="flex-1 p-8 bg-notion-warm-white min-h-[calc(100vh-56px)]">
         <div className="max-w-5xl mx-auto">
-          <div className="h-8 w-48 bg-white/5 animate-pulse rounded mb-2"></div>
-          <div className="h-4 w-64 bg-white/5 animate-pulse rounded"></div>
+          <div className="h-8 w-48 bg-black/5 animate-pulse rounded mb-2"></div>
+          <div className="h-4 w-64 bg-black/5 animate-pulse rounded"></div>
         </div>
       </main>
     );
@@ -57,10 +57,10 @@ export default function LibraryPage() {
 
   if (!session) {
     return (
-      <main className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-        <h1 className="text-2xl font-bold text-[#EDEDED] mb-2">Sign in to view your library</h1>
-        <p className="text-[#8A8A93] mb-6">You need an account to save and view project blueprints.</p>
-        <Link href="/auth" className="bg-[#00F0FF] text-[#0D0D12] font-semibold py-2.5 px-6 rounded-[4px] transition-colors hover:bg-[#00D0DD]">
+      <main className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-notion-warm-white min-h-[calc(100vh-56px)]">
+        <h1 className="text-[26px] font-bold text-notion-black mb-2 tracking-[-0.625px]">Sign in to view your library</h1>
+        <p className="text-[16px] text-notion-gray-500 mb-6 font-normal">You need an account to save and view project blueprints.</p>
+        <Link href="/auth" className="bg-notion-blue text-white font-semibold py-2 px-4 rounded-[4px] hover:bg-notion-blue-hover transition-all active:scale-95 shadow-sm">
           Sign In
         </Link>
       </main>
@@ -68,23 +68,23 @@ export default function LibraryPage() {
   }
 
   return (
-    <main className="flex-1 p-8">
+    <main className="flex-1 p-8 bg-notion-warm-white min-h-[calc(100vh-56px)]">
       <div className="max-w-5xl mx-auto">
         <header className="mb-10">
-          <h1 className="text-3xl font-bold text-[#EDEDED] mb-2 tracking-tight">Your Library</h1>
-          <p className="text-[#8A8A93]">Saved project blueprints.</p>
+          <h1 className="text-[40px] font-bold text-notion-black mb-2 leading-[1.5] tracking-normal">Your Library</h1>
+          <p className="text-[16px] text-notion-gray-500">Saved project blueprints.</p>
         </header>
 
         {error && (
-          <div className="p-4 mb-8 bg-red-500/10 border border-red-500/30 rounded text-red-500">
+          <div className="p-4 mb-8 bg-red-50 border border-red-500/20 rounded-[4px] text-red-600 font-medium text-[14px]">
             {error}
           </div>
         )}
 
         {ideas.length === 0 && !error ? (
-          <div className="text-center py-20 bg-[#1A1A24] border border-white/5 rounded-[4px]">
-            <p className="text-[#8A8A93] mb-6">Your library is empty. Let's generate something to build.</p>
-            <Link href="/" className="bg-white/5 text-[#EDEDED] font-medium py-2 px-4 rounded-[4px] transition-colors hover:bg-white/10">
+          <div className="text-center py-20 bg-notion-white border border-black/10 rounded-xl shadow-sm">
+            <p className="text-[16px] text-notion-gray-500 mb-6 font-normal">Your library is empty. Let's generate something to build.</p>
+            <Link href="/" className="bg-notion-blue text-white font-semibold text-[15px] py-2 px-4 rounded-[4px] hover:bg-notion-blue-hover transition-colors shadow-sm">
               Back to Generator
             </Link>
           </div>
@@ -94,38 +94,38 @@ export default function LibraryPage() {
               const stacks = (idea.tags || idea.stack || "").split(",").map((s: string) => s.trim()).filter(Boolean);
               
               return (
-                <div key={idea.id} className="bg-[#1A1A24] border border-white/10 rounded-[4px] p-5 flex flex-col group hover:border-white/20 transition-colors">
+                <div key={idea.id} className="bg-notion-white border border-black/10 rounded-xl p-6 flex flex-col group hover:shadow-[var(--shadow-notion-card)] transition-all shadow-sm">
                   <div className="flex-1">
-                    <h3 className="font-semibold text-[#EDEDED] text-lg mb-2 leading-tight line-clamp-2" title={idea.title}>
+                    <h3 className="font-bold text-notion-black text-[22px] mb-2 leading-[1.27] tracking-[-0.25px] line-clamp-2" title={idea.title}>
                       {idea.title}
                     </h3>
-                    <p className="text-[#8A8A93] text-sm line-clamp-3 mb-4">
+                    <p className="text-[14px] text-notion-gray-500 leading-[1.43] line-clamp-3 mb-5 font-normal">
                       {idea.description}
                     </p>
                   </div>
                   
-                  <div className="flex flex-wrap gap-1.5 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-6">
                     {stacks.slice(0, 3).map((stack: string, idx: number) => (
-                      <span key={idx} className="font-mono text-[10px] px-1.5 py-0.5 bg-black/30 border border-white/5 rounded text-[#EDEDED]">
+                      <span key={idx} className="font-semibold text-[12px] px-2 py-1 bg-notion-badge-bg border border-notion-badge-text/10 rounded-full text-notion-badge-text tracking-[0.125px]">
                         {stack}
                       </span>
                     ))}
                     {stacks.length > 3 && (
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 bg-black/30 border border-white/5 rounded text-[#8A8A93]">
+                      <span className="font-semibold text-[12px] px-2 py-1 bg-black/5 border border-black/10 rounded-full text-notion-gray-500 tracking-[0.125px]">
                         +{stacks.length - 3}
                       </span>
                     )}
                   </div>
                   
-                  <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-auto">
+                  <div className="flex items-center justify-between border-t border-black/10 pt-4 mt-auto">
                     <button 
-                      className="text-sm font-medium text-[#EDEDED] flex items-center gap-1.5 hover:text-[#00F0FF] transition-colors"
+                      className="text-[14px] font-semibold text-notion-black flex items-center gap-1.5 hover:text-notion-blue transition-colors"
                     >
                       Open Blueprint <ExternalLink className="w-3.5 h-3.5" />
                     </button>
                     <button 
                       onClick={() => handleDelete(idea.id)}
-                      className="text-[#8A8A93] hover:text-red-400 transition-colors p-1"
+                      className="text-notion-gray-300 hover:text-red-500 transition-colors p-1"
                       title="Remove"
                     >
                       <Trash2 className="w-4 h-4" />

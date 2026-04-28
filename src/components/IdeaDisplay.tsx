@@ -62,31 +62,31 @@ export function IdeaDisplay({ idea, onRegenerate, isLoading }: IdeaDisplayProps)
   };
 
   return (
-    <div className="bg-[#1A1A24] border border-white/10 rounded-[4px] p-6 mt-8 animate-in fade-in slide-in-from-bottom-4 duration-500 text-left">
-      <div className="space-y-4">
+    <div className="bg-notion-white border border-black/10 rounded-xl p-6 md:p-8 mt-8 animate-in fade-in slide-in-from-bottom-4 duration-500 text-left shadow-[var(--shadow-notion-card)]">
+      <div className="space-y-5">
         {/* Header */}
         <div>
-          <h2 className="text-2xl font-semibold text-[#EDEDED] leading-tight mb-2">
+          <h2 className="text-[26px] font-bold text-notion-black leading-[1.23] tracking-[-0.625px] mb-2">
             {idea.title}
           </h2>
-          <p className="text-[#8A8A93] leading-relaxed">
+          <p className="text-[16px] text-notion-gray-500 leading-[1.5] font-normal">
             {idea.description}
           </p>
         </div>
 
         {/* Audience */}
-        <div className="pt-2">
-          <span className="text-sm font-medium text-[#EDEDED]">Target Audience: </span>
-          <span className="text-sm text-[#8A8A93]">{idea.audience}</span>
+        <div>
+          <span className="text-[14px] font-semibold text-notion-black">Target Audience: </span>
+          <span className="text-[14px] text-notion-gray-500">{idea.audience}</span>
         </div>
 
         {/* Tech Stack Tags */}
         {stacks.length > 0 && (
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap gap-2">
             {stacks.map((stackName, idx) => (
               <span 
                 key={idx} 
-                className="font-mono text-xs px-2 py-1 bg-black/30 border border-white/5 rounded-[4px] text-[#EDEDED] hover:bg-white/5 transition-colors"
+                className="text-[12px] font-semibold px-2 py-1 bg-notion-badge-bg border border-notion-badge-text/10 rounded-full text-notion-badge-text tracking-[0.125px]"
               >
                 {stackName}
               </span>
@@ -96,15 +96,15 @@ export function IdeaDisplay({ idea, onRegenerate, isLoading }: IdeaDisplayProps)
 
         {/* Features / Details */}
         {features && features.length > 0 && (
-          <div className="pt-4 border-t border-white/5 mt-4">
-            <h3 className="text-[#EDEDED] font-semibold mb-3 flex items-center gap-2">
-              <Wand2 className="w-4 h-4 text-[#00F0FF]" /> 
+          <div className="pt-5 border-t border-black/10 mt-5">
+            <h3 className="text-[16px] text-notion-black font-bold mb-3 flex items-center gap-2">
+              <Wand2 className="w-4 h-4 text-notion-blue" /> 
               Core Features & Milestones
             </h3>
             <ul className="space-y-2">
               {features.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-sm text-[#8A8A93]">
-                  <span className="text-[#00F0FF] mt-0.5">•</span>
+                <li key={idx} className="flex items-start gap-2 text-[15px] text-notion-gray-500 leading-relaxed">
+                  <span className="text-notion-gray-300 mt-0.5">•</span>
                   {feature}
                 </li>
               ))}
@@ -113,15 +113,15 @@ export function IdeaDisplay({ idea, onRegenerate, isLoading }: IdeaDisplayProps)
         )}
 
         {error && (
-          <div className="text-red-500 text-sm pt-2">{error}</div>
+          <div className="text-red-600 text-sm font-medium pt-2">{error}</div>
         )}
 
         {/* Action Bar */}
-        <div className="pt-6 mt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
+        <div className="pt-6 mt-4 border-t border-black/10 flex flex-wrap items-center gap-3">
           <button 
             onClick={onRegenerate}
             disabled={isLoading || isGeneratingDetails}
-            className="flex items-center gap-2 px-4 py-2 bg-[#00F0FF]/10 text-[#00F0FF] hover:bg-[#00F0FF]/20 transition-colors rounded-[4px] text-sm font-medium disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-black/5 text-notion-black hover:bg-black/10 transition-colors rounded-[4px] text-[15px] font-semibold disabled:opacity-50"
           >
             <RefreshCcw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
             {isLoading ? "Generating..." : "Regenerate"}
@@ -130,7 +130,7 @@ export function IdeaDisplay({ idea, onRegenerate, isLoading }: IdeaDisplayProps)
           <button 
             onClick={handleGetDetails}
             disabled={isLoading || isGeneratingDetails || features !== null}
-            className="flex items-center gap-2 px-4 py-2 text-[#EDEDED] hover:bg-white/5 transition-colors rounded-[4px] text-sm font-medium disabled:opacity-50 disabled:hover:bg-transparent"
+            className="flex items-center gap-2 px-4 py-2 text-notion-black hover:bg-black/5 transition-colors rounded-[4px] text-[15px] font-semibold disabled:opacity-50 disabled:hover:bg-transparent"
           >
             <Wand2 className={`w-4 h-4 ${isGeneratingDetails ? 'animate-pulse' : ''}`} />
             {isGeneratingDetails ? "Expanding..." : features !== null ? "Details Expanded" : "More Details"}
@@ -139,11 +139,11 @@ export function IdeaDisplay({ idea, onRegenerate, isLoading }: IdeaDisplayProps)
           <button 
             onClick={handleSave}
             disabled={isSaving || isSaved}
-            className={`flex items-center gap-2 px-4 py-2 transition-colors rounded-[4px] text-sm font-medium ml-auto ${
+            className={`flex items-center gap-2 px-4 py-2 transition-all rounded-[4px] text-[15px] font-semibold ml-auto shadow-sm ${
               isSaved 
-                ? "bg-[#00F0FF] text-[#0D0D12]" 
-                : "text-[#EDEDED] hover:bg-white/5"
-            } disabled:opacity-50`}
+                ? "bg-[#1aae39] text-white" 
+                : "bg-notion-blue text-white hover:bg-notion-blue-hover active:scale-95"
+            } disabled:opacity-70 disabled:active:scale-100`}
           >
             {isSaved ? <Check className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
             {isSaved ? "Saved" : isSaving ? "Saving..." : "Save to Library"}
