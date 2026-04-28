@@ -1,0 +1,26 @@
+Viewed features.md:15-18
+
+| Priority | Item | Acceptance Criteria | Dependencies/Blockers | Complexity | Tech Stack Component(s) |
+|---|---|---|---|---|---|
+| P0 | Initialize Next.js Project Foundation | App runs locally with App Router.<br>Tailwind v4 utility classes work.<br>Base layout exists. | None | Small | Next.js, Tailwind v4 |
+| P0 | Implement Core Gemini API Service | Server action correctly authenticates to Gemini API.<br>Sends a static prompt and returns a response.<br>Secrets stored securely. | None | Small | Next.js, Gemini API |
+| P1 | Build User Input Form UI | Form has fields for tech stack, experience, and interests.<br>Form validation handles empty states.<br>Responsive styling applied. | Blocked by: Initialize Next.js Project Foundation | Small | Next.js, Tailwind v4 |
+| P1 | Develop AI Prompt Generation Logic | App passes form data to Gemini.<br>System prompt enforces structured JSON output for idea title, description, and audience. | Blocked by: Implement Core Gemini API Service, Build User Input Form UI | Medium | Next.js, Gemini API |
+| P1 | Build Idea Display UI | Component successfully parses the JSON from Gemini.<br>Visually presents the idea details.<br>Loading skeleton shown during fetch. | Blocked by: Develop AI Prompt Generation Logic | Small | Next.js, Tailwind v4 |
+| P1 | Add One-Click Regenerate Feature | Regenerate button triggers a new API call.<br>Uses previous context to ensure variation.<br>UI updates smoothly with new data. | Blocked by: Build Idea Display UI | Small | Next.js, Gemini API |
+| P1 | Create Local Storage State Hook | Custom hook can securely save, retrieve, and delete JSON objects in the browser's localStorage. | None | Small | Next.js |
+| P1 | Build Saved Ideas Library UI | Users can view a list of locally saved ideas.<br>Can click to view full details.<br>Can remove them from the list. | Blocked by: Create Local Storage State Hook, Build Idea Display UI | Small | Next.js, Tailwind v4 |
+| P2 | Expand Gemini Prompt (Milestones & Stack) | Gemini prompt updated to return recommended tech stack.<br>Returns step-by-step milestones.<br>Returns estimated completion time/difficulty. | Blocked by: Develop AI Prompt Generation Logic | Medium | Gemini API |
+| P2 | Update Display UI for Enhancements | UI accommodates new data fields (stack, milestones, difficulty).<br>Expandable sections or tabs used to keep UI clean. | Blocked by: Expand Gemini Prompt (Milestones & Stack), Build Idea Display UI | Medium | Next.js, Tailwind v4 |
+| P2 | Implement Markdown Export Utility | "Export" button formats the complete generated idea into clean Markdown text.<br>Triggers a native browser download. | Blocked by: Update Display UI for Enhancements | Small | Next.js |
+| P2 | Integrate User Authentication System | Users can sign in/out via OAuth (e.g., GitHub, Google).<br>Protected routes block unauthenticated users. | None | Small | Next.js |
+| P2 | Setup Primary Database Architecture | Database schema supports users and saved generated ideas.<br>ORM queries can successfully insert and read ideas. | Blocked by: Integrate User Authentication System | Small | Next.js |
+| P2 | Implement Cloud Sync for Saved Ideas | On login, locally saved ideas are migrated to the database.<br>The library UI reads from the DB instead of localStorage. | Blocked by: Setup Primary Database Architecture, Build Saved Ideas Library UI | Medium | Next.js |
+| P3 | Progress Tracking Database Schema | DB schema extended to handle project state.<br>Handles individual milestone statuses (todo/in-progress/done). | Blocked by: Setup Primary Database Architecture | Small | Next.js |
+| P3 | Build Interactive Kanban Board UI | Users can drag-and-drop generated milestones into columns.<br>Status changes sync back to the database. | Blocked by: Progress Tracking Database Schema | Large | Next.js, Tailwind v4 |
+| P3 | Develop Community Idea Feed API | Server endpoints can fetch a paginated list of generated ideas.<br>Only fetches ideas flagged as 'public' by creators. | Blocked by: Setup Primary Database Architecture | Medium | Next.js |
+| P3 | Build Community Idea Gallery UI | A masonry or grid layout displays public ideas.<br>Users can copy or save ideas from the community feed. | Blocked by: Develop Community Idea Feed API | Medium | Next.js, Tailwind v4 |
+| P3 | Prototype Automated Boilerplate Service | Server route takes an idea's tech stack and generates a `.zip` file.<br>Includes minimal config files. | Blocked by: Expand Gemini Prompt (Milestones & Stack) | Large | Next.js |
+| P3 | Integrate Interactive AI Mentor Chat | A sticky chat UI component exists on the project board.<br>Allows users to converse with the AI. | Blocked by: Build Interactive Kanban Board UI | Medium | Next.js, Tailwind v4 |
+| P3 | Contextualize AI Mentor Responses | Chat queries attach current Kanban board state and idea details into the Gemini prompt.<br>Advice is highly specific to current progress. | Blocked by: Integrate Interactive AI Mentor Chat | Large | Gemini API |
+| P3 | Implement Peer Collaboration Matching | Opt-in system finds users with similar saved tech stacks/ideas.<br>Suggests them as potential collaborators via UI notification. | Blocked by: Integrate User Authentication System | Large | Next.js |

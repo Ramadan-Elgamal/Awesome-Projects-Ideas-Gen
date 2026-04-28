@@ -1,0 +1,148 @@
+# Product Blueprint: Ignite (AI Project Idea Generator)
+
+This document maps the complete page structure, layout, and copy for the Ignite application, based on the product backlog and design system (`design.md`).
+
+---
+
+## 1. Page: Generator / Home (`/`)
+
+**Purpose:** The core landing page and primary interaction point. It captures user inputs, triggers the AI generation engine, and displays the resulting project idea.
+
+### 1.1 Global Header
+- **Layout:** Sticky top navigation bar. Minimalist and clean.
+- **Components:** Brand Logo (left), Navigation Links (right).
+- **Copy:** 
+  - Logo: `Ignite`
+  - Nav Links: `Library`, `Community`, `Sign In` (if not authenticated)
+- **Design Ref:** Deep canvas background (`#0D0D12`), 1px bottom border (`border-white/10`). Primary UI font (`Inter`).
+
+### 1.2 Hero Section
+- **Layout:** Centered top section, immediately drawing the user's focus to the problem being solved.
+- **Copy:**
+  - Headline: `What do you want to build today?`
+  - Sub-headline: `Ignite your next side project. No generic to-do apps allowed.`
+
+### 1.3 Input Form Section
+- **Layout:** A clean, constrained card or form block below the hero. Vertically stacked fields.
+- **Components:** Text inputs, Select dropdowns, Primary Submit Button.
+- **Copy:**
+  - Stack Input Label: `Tech Stack`
+  - Stack Placeholder: `e.g., React, Python, Web3...`
+  - Experience Dropdown Label: `Skill Level`
+  - Experience Options: `Beginner`, `Intermediate`, `Advanced`
+  - Focus Input Label: `Focus / Interests`
+  - Focus Placeholder: `What are you trying to learn?`
+  - Button Text: `Generate`
+- **Design Ref:** Surface card elevation (`#1A1A24`), crisp edges (4px radius). Button uses the electric accent color (Cyan `#00F0FF`) with a morphing/pulsing interaction on click.
+
+### 1.4 Idea Display Section (Conditional State)
+- **Layout:** Replaces or slides below the form once generation is complete. Uses progressive disclosure.
+- **Components:** 
+  - **Header Block:** Title, Description, Audience.
+  - **Tags Row:** Monospace tags for tech stack.
+  - **Expandable Blueprint:** Accordion for Milestones and Difficulty.
+  - **Action Bar:** Row of secondary/primary actions.
+- **Copy:**
+  - Accordion Toggle: `View Blueprint`
+  - Difficulty Label: `Est. Difficulty:`
+  - Action 1 (Accent/Icon): `Regenerate`
+  - Action 2: `Bookmark` (Bookmark icon fills accent color on active)
+  - Action 3: `Export to Markdown`
+- **Design Ref:** Typing effect fade-in for title. Tech stack tags use monospace (`JetBrains Mono`) with subtle hover elevation. Card uses 1px subtle borders.
+
+---
+
+## 2. Page: Library (`/library`)
+
+**Purpose:** A dedicated space for users to manage, view, and delete their saved ideas (initially via localStorage, later via Cloud Sync).
+
+### 2.1 Header
+- *(Same as Global Header)*
+
+### 2.2 Library Header
+- **Layout:** Left-aligned page title and count.
+- **Copy:**
+  - Title: `Your Library`
+  - Subtext: `Saved project blueprints.`
+
+### 2.3 Empty State (Conditional State)
+- **Layout:** Centered block in the middle of the screen.
+- **Copy:**
+  - Message: `Your library is empty. Let's generate something to build.`
+  - Button: `Back to Generator`
+
+### 2.4 Saved Ideas Grid
+- **Layout:** CSS Grid layout displaying multiple idea cards.
+- **Components:** Idea Mini-Card.
+- **Copy (per card):**
+  - Project Title (dynamic)
+  - Stack tags (truncated)
+  - Action: `Open Blueprint`
+  - Action: `Remove`
+- **Design Ref:** Deep canvas background. Cards use surface elevation (`#1A1A24`). Clean hover states on cards to indicate clickability.
+
+---
+
+## 3. Page: Project Board (`/board/[id]`)
+
+**Purpose:** The execution environment (Future Tier feature). Turns a generated idea into an interactive Kanban board to track progress.
+
+### 3.1 Board Header
+- **Layout:** Top bar specific to the project.
+- **Components:** Back button, Project Title, Progress Bar, Boilerplate Generator trigger.
+- **Copy:**
+  - Back Action: `← Back to Library`
+  - Title: `[Project Title]`
+  - Boilerplate Action: `Download Starter Kit (.zip)`
+
+### 3.2 Kanban Board
+- **Layout:** Horizontal scrollable columns for milestones. Drag-and-drop enabled.
+- **Components:** Columns (Todo, In Progress, Done), Draggable Task Cards.
+- **Copy:**
+  - Columns: `To Do`, `In Progress`, `Done`
+- **Design Ref:** Snappy, tactile drag interactions. Cards snap to grid with subtle drop shadow on pickup. Monospace font for technical milestone steps.
+
+### 3.3 AI Mentor (Floating Chat)
+- **Layout:** Sticky chat bubble in the bottom right corner. Expands into a chat pane.
+- **Components:** Chat history, input field.
+- **Copy:**
+  - Default greeting: `Need help setting up the TypeScript config for this step?`
+  - Input Placeholder: `Ask the mentor...`
+- **Design Ref:** Glassmorphism overlay for the chat pane to maintain context of the board underneath. Uses electric accent borders.
+
+---
+
+## 4. Page: Community Gallery (`/community`)
+
+**Purpose:** A public feed to discover project ideas generated by others (Future Tier feature).
+
+### 4.1 Header
+- *(Same as Global Header)*
+
+### 4.2 Gallery Header & Filters
+- **Layout:** Top section with title and pill-shaped filter buttons.
+- **Copy:**
+  - Title: `Community Feed`
+  - Filters: `Trending`, `Recent`, `By Stack`
+
+### 4.3 Masonry Idea Grid
+- **Layout:** Masonry or staggered grid of ideas.
+- **Components:** Community Idea Card (similar to Library card, but includes author/fork data).
+- **Copy:**
+  - Author tag: `Generated by [User]`
+  - Action: `Save to Library`
+- **Design Ref:** Highly scannable. Hovering a card slightly dims surrounding cards to focus attention.
+
+---
+
+## 5. Page: Authentication (Modal or `/auth`)
+
+**Purpose:** Handle user sign-up/login to enable cloud sync and community features.
+
+### 5.1 Auth Container
+- **Layout:** Centered card (or modal overlay) on a blurred background.
+- **Copy:**
+  - Title: `Sign in to Ignite`
+  - Subtext: `Save your blueprints to the cloud.`
+  - Auth Providers: `Continue with GitHub`, `Continue with Google`
+- **Design Ref:** Developer-centric authentication (GitHub prioritized). Simple, no-nonsense OAuth buttons. Surface elevation card over the deep canvas.
