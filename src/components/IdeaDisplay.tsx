@@ -54,7 +54,7 @@ export function IdeaDisplay({ idea, onRegenerate, isLoading }: IdeaDisplayProps)
     const result = await generateDetails(idea);
     
     if (result.success) {
-      setFeatures(result.data);
+      setFeatures(result.data ?? null);
     } else {
       setError(result.error || "Failed to generate details.");
     }
