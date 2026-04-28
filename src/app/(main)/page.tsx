@@ -13,25 +13,14 @@ import { Footer } from "@/components/landing/Footer";
 export default function Home() {
   return (
     <main className="flex-1 font-sans bg-notion-white dark:bg-[#191919]">
-      {/* 1. Hero */}
       <Hero />
-
-      {/* 2. Social Proof Bar */}
       <SocialProof />
-
-      {/* 3. Problem → Solution */}
       <ProblemSolution />
-
-      {/* 4. How It Works */}
       <HowItWorks />
-
-      {/* 5. Feature Showcase */}
       <Features />
-
-      {/* 6. Live Demo Card */}
       <DemoCard />
 
-      {/* 7. Generator — the actual product, linked to from all CTAs */}
+      {/* Generator — linked to from all CTAs via #generator anchor */}
       <section
         id="generator"
         className="py-24 px-6 bg-notion-white dark:bg-[#191919] border-t border-black/10 dark:border-white/10"
@@ -50,16 +39,9 @@ export default function Home() {
         <GeneratorForm />
       </section>
 
-      {/* 8. Pricing */}
       <Pricing />
-
-      {/* 9. FAQ */}
       <FAQ />
-
-      {/* 10. Final CTA */}
       <FinalCTA />
-
-      {/* Footer */}
       <Footer />
     </main>
   );

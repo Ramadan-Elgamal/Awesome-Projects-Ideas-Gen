@@ -20,20 +20,13 @@ export default function AuthPage() {
 
     try {
       if (isLogin) {
-        const { data, error } = await authClient.signIn.email({
-          email,
-          password,
-        });
+        const { error } = await authClient.signIn.email({ email, password });
         if (error) throw error;
-        router.push("/");
+        router.push("/dashboard");
       } else {
-        const { data, error } = await authClient.signUp.email({
-          email,
-          password,
-          name,
-        });
+        const { error } = await authClient.signUp.email({ email, password, name });
         if (error) throw error;
-        router.push("/");
+        router.push("/dashboard");
       }
     } catch (err: any) {
       setError(err.message || "An error occurred during authentication.");
@@ -63,44 +56,38 @@ export default function AuthPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {!isLogin && (
             <div>
-              <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">
-                Name
-              </label>
+              <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">Name</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
+                className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
                 placeholder="Developer Name"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">
-              Email Address
-            </label>
+            <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">Email Address</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
+              className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
               placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">
-              Password
-            </label>
+            <label className="block text-[14px] font-semibold text-notion-gray-500 dark:text-white/60 mb-2">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 shadow-[var(--shadow-notion-input)] focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
+              className="w-full bg-white dark:bg-[#191919] border border-black/10 dark:border-white/10 rounded-[4px] px-3 py-2 text-[15px] text-notion-black dark:text-white/90 focus:outline-none focus:border-notion-blue focus:ring-1 focus:ring-notion-blue transition-colors placeholder:text-notion-gray-300 dark:placeholder:text-white/40"
               placeholder="••••••••"
             />
           </div>
@@ -116,10 +103,7 @@ export default function AuthPage() {
 
         <div className="mt-8 text-center text-[14px] text-notion-gray-500 dark:text-white/60 font-medium">
           {isLogin ? "Don't have an account? " : "Already have an account? "}
-          <button
-            onClick={() => setIsLogin(!isLogin)}
-            className="text-notion-blue hover:underline"
-          >
+          <button onClick={() => setIsLogin(!isLogin)} className="text-notion-blue hover:underline">
             {isLogin ? "Sign up" : "Sign in"}
           </button>
         </div>
